@@ -1,0 +1,97 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitCheck - Heart Risk Predictor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: #f2f6fc;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background: #00ff99 !important; /* Neon green */
+      box-shadow: 0 4px 20px rgba(0, 255, 153, 0.6);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #000 !important;
+      text-shadow: 0 0 5px #fff, 0 0 10px #00ff99;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h3 {
+      color: #333;
+    }
+
+    .btn-primary {
+      background-color: #00cc88;
+      border-color: #00cc88;
+    }
+
+    .btn-primary:hover {
+      background-color: #00b377;
+      border-color: #00b377;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="/">FitCheck</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN FORM -->
+  <div class="container">
+    <div class="form-container">
+      <h3 class="mb-4 text-center">Heart Disease Risk Prediction</h3>
+      <form method="POST" action="/predict">
+        <div class="mb-3">
+          <label for="Age" class="form-label">Age</label>
+          <input type="number" class="form-control" id="Age" name="Age" required min="1" max="120" />
+        </div>
+        <div class="mb-3">
+          <label for="Sex" class="form-label">Sex</label>
+          <select class="form-select" id="Sex" name="Sex" required>
+            <option value="" selected disabled>Select</option>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+             <option value="M">other</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="RestingBP" class="form-label">Resting Blood Pressure</label>
+          <input type="number" class="form-control" id="RestingBP" name="RestingBP" required min="50" max="250" />
+        </div>
+        <div class="mb-3">
+          <label for="Cholesterol" class="form-label">Cholesterol</label>
+          <input type="number" class="form-control" id="Cholesterol" name="Cholesterol" required min="100" max="600" />
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary w-100">Predict Risk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
